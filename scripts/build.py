@@ -76,6 +76,7 @@ PAGE_SHORT = {
     "protect-privacy-giveaways": "privacy", "how-long-to-cash-out-survey-sites": "cashout",
     "what-happens-if-you-win-sweepstakes": "winclaim", "why-you-get-screened-out-of-surveys": "screenout",
     "are-game-apps-that-pay-legit": "gameapps", "make-money-answering-questions-online": "answerq",
+    "gift-card-rewards-redeem-safely": "giftcards",
     "starter-kit-pdf": "pdf",
 }
 TAG_RE = re.compile(r"^[a-z0-9_]{1,50}$")
