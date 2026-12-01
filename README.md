@@ -211,7 +211,6 @@ Every offer link the build renders has its `s1` (MaxBounty) or `subId1` (Impact)
 | `dc_surveys_cat_inboxdollars` | surveys-quizzes | cat | inboxdollars |
 | `dc_surveys_cat_surveys2cash` | surveys-quizzes | cat | surveys2cash |
 | `dc_surveys_cat_swagbucks` | surveys-quizzes | cat | swagbucks |
-| `dc_sweeps_banner_doordash` | sweepstakes | banner | doordash |
 | `dc_screenout_top_bigcash` | why-you-get-screened-out-of-surveys | top | bigcash |
 | `dc_screenout_top_inboxdollars` | why-you-get-screened-out-of-surveys | top | inboxdollars |
 | `dc_screenout_top_surveys2cash` | why-you-get-screened-out-of-surveys | top | surveys2cash |

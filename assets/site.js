@@ -26,7 +26,7 @@
     var legal = o.category === 'sweepstakes' ? '<p class="card-legal">No purchase necessary.' +
       (o.rules_url ? ' <a href="' + esc(o.rules_url) + '" rel="nofollow noopener" target="_blank">Official rules</a>.' : ' See official rules on offer page.') + '</p>' : '';
     return '<div class="offer-card offer-card-banner" data-offer-id="' + esc(o.id) + '">' +
-      '<a class="banner-link" href="' + esc(t) + '" rel="sponsored noopener" target="_blank">' +
+      '<a class="banner-link" href="' + esc(t) + '" rel="sponsored nofollow noopener" target="_blank">' +
       '<img class="offer-banner" src="' + esc(b.image) + '" width="' + esc(b.width) + '" height="' + esc(b.height) + '" alt="' + esc(b.alt) + '" loading="lazy" /></a>' +
       '<div class="card-body"><h3 class="card-title">' + esc(o.title) + '</h3><div class="card-desc">' + esc(o.description) + '</div>' + legal + '</div></div>';
   }
@@ -41,7 +41,7 @@
       '<h3 class="card-title">' + esc(o.title) + '</h3>' +
       (o.payout_note ? '<div class="card-payout">' + esc(o.payout_note) + '</div>' : '') +
       '<div class="card-desc">' + esc(o.description) + '</div>' +
-      '<a href="' + esc(tag ? tagUrl(o.url, tag + '_' + o.id) : o.url) + '" class="card-cta cta-' + esc(o.category) + '" rel="sponsored noopener" target="_blank">' + esc(o.cta) + ' →</a>' +
+      '<a href="' + esc(tag ? tagUrl(o.url, tag + '_' + o.id) : o.url) + '" class="card-cta cta-' + esc(o.category) + '" rel="sponsored nofollow noopener" target="_blank">' + esc(o.cta) + ' →</a>' +
       (o.category === 'sweepstakes' ? '<p class="card-legal">' + SWEEPS_NOTE + '</p>' : '') +
       '</div></div>';
   }

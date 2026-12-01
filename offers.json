@@ -145,7 +145,7 @@
       "url": "https://afflat3d2.com/trk/lnk/0333AF69-53A4-4060-B664-61FBCC429F4E/?o=23221&c=160552&a=780205&k=46D5168E1D44C95E4FD7C0B29BBCDB97&l=24219&s1=dc_doordash",
       "network": "maxbounty",
       "payout_note": "",
-      "active": true,
+      "active": false,
       "featured": false,
       "added": "2026-10-21",
       "banner": {
@@ -164,7 +164,7 @@
         "Native",
         "Mobile Ads"
       ],
-      "restrictions": "MaxBounty o=23221 ConsumerTestConnect DoorDash SOI (cap 100/day). BANNER ONLY (no text links): official banner 160552 500x250, self-hosted unaltered. NO Email, NO incentive, NO brand bidding. Monthly drawing; no guarantees."
+      "restrictions": "MaxBounty o=23221 ConsumerTestConnect DoorDash SOI (cap 100/day). BANNER ONLY (no text links): official banner 160552 500x250, self-hosted unaltered. NO Email, NO incentive, NO brand bidding. Monthly drawing; no guarantees. Listing ended 11/30/2026; set inactive 2026-12-01."
     },
     {
       "id": "paypal100",

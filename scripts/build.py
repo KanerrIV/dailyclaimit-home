@@ -21,6 +21,15 @@ REQUIRED = ["id", "title", "category", "description", "cta", "url", "network", "
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 
+# Categories with at least one active offer (set in main()). Nav, footer and homepage
+# category cards only show these, so empty categories are hidden automatically.
+LIVE_CATS = set(CATS)
+
+
+def live_cats():
+    return [(k, v) for k, v in CATS.items() if k in LIVE_CATS]
+
+
 def load_offers():
     with open(os.path.join(ROOT, "offers.json"), encoding="utf-8") as f:
         data = json.load(f)
@@ -155,7 +164,7 @@ def banner_card(o, page_key):
     """Banner-only offer: the official creative is the only offer link (no text CTA)."""
     b = o["banner"]
     out = (f'<div class="offer-card offer-card-banner" data-offer-id="{e(o["id"])}">'
-           f'<a class="banner-link" href="{e(offer_url(o, page_key, "banner"))}" rel="sponsored noopener" target="_blank">'
+           f'<a class="banner-link" href="{e(offer_url(o, page_key, "banner"))}" rel="sponsored nofollow noopener" target="_blank">'
            f'<img class="offer-banner" src="{e(b["image"])}" width="{int(b["width"])}" height="{int(b["height"])}" alt="{e(b["alt"])}" loading="lazy" /></a>'
            f'<div class="card-body"><h3 class="card-title">{e(o["title"])}</h3><div class="card-desc">{e(o["description"])}</div>')
     if o["category"] == "sweepstakes":
@@ -174,7 +183,7 @@ def card(o, page_key, placement):
            f'<div class="card-body"><h3 class="card-title">{e(o["title"])}</h3>')
     if o.get("payout_note"): out += f'<div class="card-payout">{e(o["payout_note"])}</div>'
     out += (f'<div class="card-desc">{e(o["description"])}</div>'
-            f'<a href="{e(offer_url(o, page_key, placement))}" class="card-cta cta-{c}" rel="sponsored noopener" target="_blank">{e(o["cta"])} →</a>')
+            f'<a href="{e(offer_url(o, page_key, placement))}" class="card-cta cta-{c}" rel="sponsored nofollow noopener" target="_blank">{e(o["cta"])} →</a>')
     if o["category"] == "sweepstakes": out += f'<p class="card-legal">{SWEEPS_NOTE}</p>'
     out += '</div></div>'
     return out
@@ -258,7 +267,7 @@ def page(path, title, desc, body, current=None, noindex=False, head_extra="", og
     canonical = SITE + path
     nav = "".join(
         f'<a class="nl" href="/{k}/"{" aria-current=\"page\"" if current == k else ""}>{e(v[0])}</a>'
-        for k, v in CATS.items())
+        for k, v in live_cats())
     nav += f'<a class="nl" href="/guides/"{" aria-current=\"page\"" if current == "guides" else ""}>Guides</a>'
     og_img = "" if "og:image" in head_extra else '\n  <meta property="og:image" content="https://dailyclaimit.com/assets/logo-full.png" />'
     robots = '\n  <meta name="robots" content="noindex" />' if noindex else ""
@@ -298,7 +307,7 @@ def page(path, title, desc, body, current=None, noindex=False, head_extra="", og
   <footer>
     <div class="footer-logo">daily<span>claim</span>it</div>
     <p>
-      <a href="/sweepstakes/">Sweepstakes</a> &nbsp;|&nbsp; <a href="/surveys-quizzes/">Surveys &amp; Quizzes</a> &nbsp;|&nbsp; <a href="/free-stuff/">Free Stuff</a> &nbsp;|&nbsp; <a href="/guides/">Guides</a>
+      {"".join(f'<a href="/{k}/">{e(v[0])}</a> &nbsp;|&nbsp; ' for k, v in live_cats())}<a href="/guides/">Guides</a>
     </p>
     <p>
       <a href="/about/">About</a> &nbsp;|&nbsp;
@@ -319,7 +328,7 @@ def home(offers):
     featured = [o for o in offers if o.get("featured") and not is_banner(o)] or [o for o in offers if not is_banner(o)]
     cats = "".join(
         f'<a class="cat-card" href="/{k}/"><div class="ci">{v[1]}</div><h3>{e(v[0])}</h3>'
-        f'<p>{e(v[2])}</p></a>' for k, v in CATS.items())
+        f'<p>{e(v[2])}</p></a>' for k, v in live_cats())
     body = f'''
   <section class="hero">
     <div class="hero-text">
@@ -632,6 +641,8 @@ def write(rel, content):
 
 def main():
     offers = load_offers()
+    LIVE_CATS.clear()
+    LIVE_CATS.update(o["category"] for o in offers)
     write("index.html", home(offers))
     for slug in CATS: write(f"{slug}/index.html", category(slug, offers))
     write("disclosure/index.html", legal("/disclosure/", "Affiliate Disclosure | DailyClaimIt",
