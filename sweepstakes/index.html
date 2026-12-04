@@ -49,23 +49,6 @@
   </section>
 
 
-  <section class="email-capture" id="daily-drop">
-    <div class="email-capture-inner">
-      <div class="email-capture-eyebrow">✉️ The Daily Drop</div>
-      <h2>Get new <span>freebies &amp;&nbsp;giveaways</span> in your inbox</h2>
-      <p class="email-capture-sub">We email a hand-picked freebie, giveaway, or reward offer. Free to join, unsubscribe any time.</p>
-      <form class="email-form" id="email-form" data-source="sweepstakes" novalidate>
-        <label for="email-input" class="sr-only">Email address</label>
-        <input type="email" id="email-input" name="email" placeholder="your@email.com" autocomplete="email" required />
-        <button type="submit" id="email-submit-btn">Send Me Freebies →</button>
-      </form>
-      <div class="email-error" id="email-error" role="alert">Please enter a valid email address.</div>
-      <div class="email-confirm" id="email-confirm" role="status">
-        <span class="email-confirm-icon">✓</span><span>Thanks! Check your inbox.</span>
-      </div>
-      <p class="email-consent">By subscribing you agree to receive emails from DailyClaimIt, which may include sponsored offers. See our <a href="/privacy/">Privacy Policy</a>. Unsubscribe any time.</p>
-    </div>
-  </section>
 
   <aside class="disclosure-block" aria-label="Affiliate disclosure"><p><strong>Disclosure:</strong> Some links on this page are affiliate links. If you sign up through them, DailyClaimIt may earn a commission at no cost to you. Rewards and earnings vary. <a href="/disclosure/">See our full disclosure</a>.</p><p>No purchase necessary. See official rules on offer page. Sweepstakes are run by their sponsors; odds, eligibility and prizes are set in each sponsor's official rules.</p></aside>
   <footer>
@@ -82,6 +65,43 @@
     </p>
     <p style="margin-top:8px;">© 2026 DailyClaimIt &nbsp;·&nbsp; DailyClaimIt lists third-party offers and may earn a commission when you complete them. We are not the sponsor of any sweepstakes or offer. See individual offer terms for full details.</p>
   </footer>
+  <script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var src = (params.get('utm_source') || 'direct').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 12);
+  var cnt = (params.get('utm_content') || 'none').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30);
+  var subId = (src + '_' + cnt).slice(0, 48);
+
+  window.dcSubId = function() {
+    document.querySelectorAll('a[data-offer]').forEach(function(link) {
+      try {
+        var url = new URL(link.href);
+        var prev = url.searchParams.get('s1');
+        if (prev && prev !== subId && !url.searchParams.has('s2')) url.searchParams.set('s2', prev);
+        url.searchParams.set('s1', subId);
+        link.href = url.toString();
+      } catch (e) {}
+
+      if (link.getAttribute('data-subid-bound')) return;
+      link.setAttribute('data-subid-bound', '1');
+      link.addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'outbound_offer_click', {
+            offer_name: link.getAttribute('data-offer'),
+            traffic_source: src,
+            content_angle: cnt,
+            sub_id: subId
+          });
+        }
+        if (typeof clarity === 'function') {
+          try { clarity('event', 'offer_click_' + link.getAttribute('data-offer')); clarity('set', 'sub_id', subId); } catch (e) {}
+        }
+      });
+    });
+  };
+  window.dcSubId();
+})();
+</script>
   <script src="/assets/site.js" defer></script>
 </body>
 </html>

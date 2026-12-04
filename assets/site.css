@@ -250,3 +250,26 @@ footer a:hover { text-decoration: underline; }
 /* Banner-only offers: official creative, unaltered, scaled to the card width */
 .offer-card-banner .banner-link { display: block; background: var(--white); line-height: 0; }
 .offer-banner { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+/* Guide primary-offer box, offer tips (Dec 3) */
+.primary-box .primary-reason { font-size: 15px; color: var(--mid); line-height: 1.5; margin: 0 0 12px; }
+.primary-box .start-row { align-items: center; }
+.prose a.primary-more { font-size: 14px; font-weight: 600; color: var(--gold-dk); }
+.card-tip { font-size: 13px; line-height: 1.5; color: #2b2724; background: var(--gold-lt); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; }
+.prose p.card-tip { font-size: 14px; }
+
+/* Bridge pages /start/<offer>/ (mobile-first) */
+.bridge { max-width: 640px; margin: 0 auto; padding: 24px 18px 32px; }
+.bridge h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(26px, 6.5vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px; }
+.bridge h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; margin: 28px 0 12px; }
+.bridge-facts { list-style: none; background: var(--white); border: 1px solid rgba(212,168,67,.45); border-radius: 16px; box-shadow: var(--card-shadow); padding: 14px 18px; }
+.bridge-facts li { font-size: 15.5px; line-height: 1.5; padding: 8px 0; border-bottom: 1px solid rgba(20,18,16,.07); }
+.bridge-facts li:last-child { border-bottom: 0; }
+.bridge-cta-wrap { margin: 20px 0 8px; }
+a.bridge-cta { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 56px; padding: 14px 20px; border-radius: 999px; font-size: 17px; font-weight: 800; text-decoration: none; color: var(--ink); background: linear-gradient(180deg, #F5E6C0 0%, #D4A843 100%); box-shadow: 0 8px 24px rgba(212,168,67,.4); }
+a.bridge-cta:active { transform: translateY(1px); }
+.bridge-steps { padding-left: 22px; }
+.bridge-steps li { font-size: 15.5px; line-height: 1.55; margin-bottom: 12px; }
+.bridge-alt { font-size: 15px; line-height: 1.55; margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(20,18,16,.1); }
+a.bridge-alt-link { color: var(--gold-dk); font-weight: 700; }
+@media (min-width: 700px) { .bridge { padding-top: 40px; } a.bridge-cta { width: auto; display: inline-flex; padding: 16px 34px; } }

@@ -1,6 +1,99 @@
 {
-  "updated": "2026-10-21",
+  "updated": "2026-12-03",
   "offers": [
+    {
+      "id": "surveys2cash",
+      "title": "Surveys2Cash",
+      "category": "surveys-quizzes",
+      "description": "Quick 1-page US signup form that asks for basic details (name, contact info and birthday) and gives you access to Surveys2Cash's partner survey widget and other paid survey links. Free to join, runs in your browser (no app download). US 18+.",
+      "cta": "Start Surveys2Cash Signup",
+      "url": "https://afflat3d2.com/trk/lnk/0333AF69-53A4-4060-B664-61FBCC429F4E/?o=15647&c=918277&a=780205&k=FA25C3B8EE89DA10C06AEE4EAED6B167&l=16862&s1=dc_surveys2cash",
+      "network": "maxbounty",
+      "payout_note": "",
+      "active": true,
+      "featured": true,
+      "added": "2026-10-21",
+      "allowed_traffic": [
+        "Contextual",
+        "Display",
+        "Search",
+        "Social",
+        "Native",
+        "Mobile Ads",
+        "Email",
+        "Brand Bidding"
+      ],
+      "restrictions": "MaxBounty o=15647 (SOI, US only, 18+, cap 10/day). No incentive traffic. Text links and banners available; no banned words listed. Converts on a completed signup form (valid info + terms checkboxes).",
+      "reason": "A quick 1-page browser signup (no app download) for a partner survey widget and paid survey links. US 18+.",
+      "short": "Surveys2Cash"
+    },
+    {
+      "id": "bigcash",
+      "title": "BigCash Rewards",
+      "category": "surveys-quizzes",
+      "description": "PayPal cash-outs start at $1 (250 coins), BigCash's lowest listed minimum, so you can test a payout early. Earn coins from games, surveys and offers; minimums can vary by account per BigCash's terms.",
+      "cta": "Try BigCash ($1 PayPal Minimum)",
+      "url": "https://afflat3d2.com/trk/lnk/0333AF69-53A4-4060-B664-61FBCC429F4E/?o=32533&c=918277&a=780205&k=9E4EC597B9D05F6D8ADF34C3319A5119&l=39237&s1=dc_home_bigcash",
+      "network": "maxbounty",
+      "payout_note": "",
+      "active": true,
+      "featured": true,
+      "added": "2026-10-15",
+      "allowed_traffic": [
+        "Contextual",
+        "Display",
+        "Search",
+        "Social",
+        "Native",
+        "Mobile Ads"
+      ],
+      "restrictions": "MaxBounty o=32533. No email, no brand bidding, no misleading ads, no incentivized traffic.",
+      "reason": "Coins for games, surveys and offers, with PayPal cash-outs from $1 (250 coins).",
+      "short": "BigCash"
+    },
+    {
+      "id": "inboxdollars",
+      "title": "InboxDollars",
+      "category": "surveys-quizzes",
+      "description": "Earn a cash balance (not points) for taking surveys, playing games and shopping online. New members confirm their email to join. Rewards vary; see InboxDollars' terms for requirements.",
+      "cta": "Join InboxDollars",
+      "url": "https://afflat3d3.com/trk/lnk/0333AF69-53A4-4060-B664-61FBCC429F4E/?o=6365&c=918277&a=780205&k=15E154AC89BFDF1B5C60C92EC2BD85FC&l=5077&s1=dc_inboxdollars",
+      "network": "maxbounty",
+      "payout_note": "",
+      "active": true,
+      "added": "2026-10-16",
+      "featured": true,
+      "allowed_traffic": [
+        "Contextual",
+        "Display",
+        "Search",
+        "Native",
+        "Mobile Ads"
+      ],
+      "restrictions": "MaxBounty o=6365. NO Social, NO Email. No brand bidding; keyword restriction list applies.",
+      "reason": "Your balance is shown in cash, not points, for surveys, games and shopping.",
+      "short": "InboxDollars",
+      "tip": "Tip: Check your inbox (and Promotions/Spam folder) right after signing up and click the confirmation link to activate your account."
+    },
+    {
+      "id": "swagbucks",
+      "title": "Swagbucks",
+      "category": "surveys-quizzes",
+      "description": "Earn points for taking surveys, shopping online and watching videos. Points can be redeemed for gift cards or PayPal. See Swagbucks' terms for requirements.",
+      "cta": "Join Swagbucks",
+      "url": "https://swagbucks.7eer.net/c/7401577/19503/799?subId1=dc_swagbucks",
+      "network": "impact",
+      "payout_note": "",
+      "active": true,
+      "featured": true,
+      "added": "2026-10-15",
+      "allowed_traffic": [
+        "Contextual"
+      ],
+      "restrictions": "Impact. Allowed traffic types not confirmed in Impact: only on-site Contextual use assumed; treat Social and Email as NOT allowed until verified.",
+      "reason": "Points for surveys, polls, shopping and videos, redeemable for gift cards or PayPal.",
+      "short": "Swagbucks"
+    },
     {
       "id": "snackbox",
       "title": "Free Healthy Snack Box",
@@ -20,56 +113,6 @@
         "Mobile Ads"
       ],
       "restrictions": "MaxBounty o=25012. Contextual NOT allowed (no text links on this site). No guaranteed box claims; no unverified health benefits."
-    },
-    {
-      "id": "bigcash",
-      "title": "BigCash Rewards",
-      "category": "surveys-quizzes",
-      "description": "Play games, take surveys and complete offers to earn coins redeemable for cash or gift cards. Rewards vary; see each offer's requirements.",
-      "cta": "Explore BigCash",
-      "url": "https://afflat3d2.com/trk/lnk/0333AF69-53A4-4060-B664-61FBCC429F4E/?o=32533&c=918277&a=780205&k=9E4EC597B9D05F6D8ADF34C3319A5119&l=39237&s1=dc_home_bigcash",
-      "network": "maxbounty",
-      "payout_note": "",
-      "active": true,
-      "featured": true,
-      "added": "2026-10-15",
-      "allowed_traffic": [
-        "Contextual",
-        "Display",
-        "Search",
-        "Social",
-        "Native",
-        "Mobile Ads"
-      ],
-      "restrictions": "MaxBounty o=32533. No email, no brand bidding, no misleading ads, no incentivized traffic.",
-      "reason": "Games, surveys and offers that earn coins you redeem for cash or gift cards.",
-      "short": "BigCash"
-    },
-    {
-      "id": "surveys2cash",
-      "title": "Surveys2Cash",
-      "category": "surveys-quizzes",
-      "description": "Sign up to take surveys through Surveys2Cash's partner survey widget. Free to join; opportunities may reward cash, PayPal or gift cards, and rewards vary. Signup is a one-page form asking for your name, address, phone and birthday (US residents 18+). It's an ad-supported site, so signing up includes promotional emails.",
-      "cta": "Join Surveys2Cash",
-      "url": "https://afflat3d2.com/trk/lnk/0333AF69-53A4-4060-B664-61FBCC429F4E/?o=15647&c=918277&a=780205&k=FA25C3B8EE89DA10C06AEE4EAED6B167&l=16862&s1=dc_surveys2cash",
-      "network": "maxbounty",
-      "payout_note": "",
-      "active": true,
-      "featured": false,
-      "added": "2026-10-21",
-      "allowed_traffic": [
-        "Contextual",
-        "Display",
-        "Search",
-        "Social",
-        "Native",
-        "Mobile Ads",
-        "Email",
-        "Brand Bidding"
-      ],
-      "restrictions": "MaxBounty o=15647 (SOI, US only, 18+, cap 10/day). No incentive traffic. Text links and banners available; no banned words listed. Converts on a completed signup form (valid info + terms checkboxes).",
-      "reason": "Free signup for a survey site whose partner survey widget may reward cash, PayPal or gift cards.",
-      "short": "Surveys2Cash"
     },
     {
       "id": "win25k",
@@ -93,48 +136,6 @@
         "Email"
       ],
       "restrictions": "MaxBounty o=30664. All traffic types allowed incl. Social and Email. Offer currently inactive."
-    },
-    {
-      "id": "swagbucks",
-      "title": "Swagbucks",
-      "category": "surveys-quizzes",
-      "description": "Earn points for taking surveys, shopping online and watching videos. Points can be redeemed for gift cards or PayPal. See Swagbucks' terms for requirements.",
-      "cta": "Join Swagbucks",
-      "url": "https://swagbucks.7eer.net/c/7401577/19503/799?subId1=dc_swagbucks",
-      "network": "impact",
-      "payout_note": "",
-      "active": true,
-      "featured": true,
-      "added": "2026-10-15",
-      "allowed_traffic": [
-        "Contextual"
-      ],
-      "restrictions": "Impact. Allowed traffic types not confirmed in Impact: only on-site Contextual use assumed; treat Social and Email as NOT allowed until verified.",
-      "reason": "Points for surveys, polls, shopping and videos, redeemable for gift cards or PayPal.",
-      "short": "Swagbucks"
-    },
-    {
-      "id": "inboxdollars",
-      "title": "InboxDollars",
-      "category": "surveys-quizzes",
-      "description": "Earn a cash balance (not points) for taking surveys, playing games and shopping online. New members confirm their email to join. Rewards vary; see InboxDollars' terms for requirements.",
-      "cta": "Join InboxDollars",
-      "url": "https://afflat3d3.com/trk/lnk/0333AF69-53A4-4060-B664-61FBCC429F4E/?o=6365&c=918277&a=780205&k=15E154AC89BFDF1B5C60C92EC2BD85FC&l=5077&s1=dc_inboxdollars",
-      "network": "maxbounty",
-      "payout_note": "",
-      "active": true,
-      "added": "2026-10-16",
-      "featured": true,
-      "allowed_traffic": [
-        "Contextual",
-        "Display",
-        "Search",
-        "Native",
-        "Mobile Ads"
-      ],
-      "restrictions": "MaxBounty o=6365. NO Social, NO Email. No brand bidding; keyword restriction list applies.",
-      "reason": "Your balance is shown in cash, not points, for surveys, games and shopping.",
-      "short": "InboxDollars"
     },
     {
       "id": "doordash",

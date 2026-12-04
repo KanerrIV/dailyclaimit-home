@@ -26,10 +26,13 @@
     var legal = o.category === 'sweepstakes' ? '<p class="card-legal">No purchase necessary.' +
       (o.rules_url ? ' <a href="' + esc(o.rules_url) + '" rel="nofollow noopener" target="_blank">Official rules</a>.' : ' See official rules on offer page.') + '</p>' : '';
     return '<div class="offer-card offer-card-banner" data-offer-id="' + esc(o.id) + '">' +
-      '<a class="banner-link" href="' + esc(t) + '" rel="sponsored nofollow noopener" target="_blank">' +
+      '<a class="banner-link" href="' + esc(t) + '" rel="sponsored nofollow noopener" target="_blank"' + offerAttr(o) + '>' +
       '<img class="offer-banner" src="' + esc(b.image) + '" width="' + esc(b.width) + '" height="' + esc(b.height) + '" alt="' + esc(b.alt) + '" loading="lazy" /></a>' +
       '<div class="card-body"><h3 class="card-title">' + esc(o.title) + '</h3><div class="card-desc">' + esc(o.description) + '</div>' + legal + '</div></div>';
   }
+
+  // data-offer marks MaxBounty outbound links for the s1 sub-ID script (window.dcSubId).
+  function offerAttr(o) { return o.network === 'maxbounty' ? ' data-offer="' + esc(o.id) + '"' : ''; }
 
   function card(o, tag) {
     if (o.banner) return bannerCard(o, tag);
@@ -41,7 +44,8 @@
       '<h3 class="card-title">' + esc(o.title) + '</h3>' +
       (o.payout_note ? '<div class="card-payout">' + esc(o.payout_note) + '</div>' : '') +
       '<div class="card-desc">' + esc(o.description) + '</div>' +
-      '<a href="' + esc(tag ? tagUrl(o.url, tag + '_' + o.id) : o.url) + '" class="card-cta cta-' + esc(o.category) + '" rel="sponsored nofollow noopener" target="_blank">' + esc(o.cta) + ' →</a>' +
+      '<a href="' + esc(tag ? tagUrl(o.url, tag + '_' + o.id) : o.url) + '" class="card-cta cta-' + esc(o.category) + '" rel="sponsored nofollow noopener" target="_blank"' + offerAttr(o) + '>' + esc(o.cta) + ' →</a>' +
+      (o.tip ? '<p class="card-tip">' + esc(o.tip) + '</p>' : '') +
       (o.category === 'sweepstakes' ? '<p class="card-legal">' + SWEEPS_NOTE + '</p>' : '') +
       '</div></div>';
   }
@@ -64,6 +68,7 @@
           g.innerHTML = items.length ? items.map(function (o) { return card(o, tag); }).join('') :
             '<p class="empty-note">No open offers in this category right now. Check back soon.</p>';
         });
+        if (typeof window.dcSubId === 'function') window.dcSubId();
       })
       .catch(function () { /* keep the static fallback markup */ });
   }

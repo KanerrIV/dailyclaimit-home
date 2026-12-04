@@ -88,6 +88,7 @@ PAGE_SHORT = {
     "gift-card-rewards-redeem-safely": "giftcards",
     "receipt-scanning-apps-explained": "receipts",
     "starter-kit-pdf": "pdf",
+    "start-surveys2cash": "starts2c", "start-bigcash": "startbc",
 }
 TAG_RE = re.compile(r"^[a-z0-9_]{1,50}$")
 TAGS = {}  # tag -> (page key, placement, offer id)
@@ -119,7 +120,7 @@ def offer_url(o, page_key, placement):
     return tag_url(o["url"], make_tag(page_key, placement, o["id"]))
 
 
-CTA_ORDER = ["bigcash", "surveys2cash", "inboxdollars", "swagbucks"]
+CTA_ORDER = ["surveys2cash", "bigcash", "inboxdollars", "swagbucks"]
 
 
 def cta_offers(offers):
@@ -127,17 +128,65 @@ def cta_offers(offers):
     return sorted(items, key=lambda o: (CTA_ORDER.index(o["id"]) if o["id"] in CTA_ORDER else 99, o["id"]))
 
 
+def offer_attrs(o):
+    """data-offer on MaxBounty outbound links (read by the s1 sub-ID script, SUBID_JS)."""
+    return f' data-offer="{e(o["id"])}"' if o.get("network") == "maxbounty" else ""
+
+
+# Bridge pages (/start/<offer>/) for offers that have one.
+BRIDGES = {"surveys2cash": "/start/surveys2cash/", "bigcash": "/start/bigcash/"}
+
+# One primary offer per guide, matched to the guide's topic (Kane, Dec 3). Guides whose own
+# category has no active offers point to a bridge page instead (internal link, no affiliate URL).
+GUIDE_PRIMARY = {
+    "are-game-apps-that-pay-legit": "bigcash", "are-paid-quizzes-legit": "surveys2cash",
+    "gift-card-rewards-redeem-safely": "bigcash", "how-long-to-cash-out-survey-sites": "bigcash",
+    "how-to-make-money-with-paid-quizzes": "surveys2cash", "legit-paid-survey-sites": "surveys2cash",
+    "make-money-answering-questions-online": "surveys2cash", "receipt-scanning-apps-explained": "inboxdollars",
+    "rewards-apps-extra-money": "bigcash", "rewards-sites-compared": "surveys2cash",
+    "why-you-get-screened-out-of-surveys": "surveys2cash",
+}
+PRIMARY_HEAD = {"surveys2cash": "Want a paid survey site you can join in one quick form?",
+                "bigcash": "Want to test a rewards app with a low first cash-out?",
+                "inboxdollars": "Want a rewards site that shows your balance in cash?"}
+
+
+def primary_offer(offers, page_key):
+    by_id = {o["id"]: o for o in offers}
+    return by_id.get(GUIDE_PRIMARY.get(page_key, ""))
+
+
+def primary_box(offers, page_key, g=None):
+    """Above-the-fold CTA box featuring one primary offer."""
+    o = primary_offer(offers, page_key)
+    if not o:
+        if (g or {}).get("category") == "surveys-quizzes": return ""
+        return ('<div class="start-box primary-box">\n<p class="start-box-label">Looking for something that pays now?</p>\n'
+                '<p class="primary-reason">Paid surveys are the quickest place to start. Here\'s what to expect before you join one.</p>\n'
+                '<p class="start-row"><a class="start-btn" href="/start/surveys2cash/">See the 1-page survey signup →</a></p>\n</div>')
+    btn = (f'<a class="start-btn" href="{e(offer_url(o, page_key, "top"))}" rel="sponsored nofollow noopener" '
+           f'target="_blank"{offer_attrs(o)}>{e(o["cta"])} →</a>')
+    more = (f' <a class="primary-more" href="{BRIDGES[o["id"]]}">What to expect first</a>' if o["id"] in BRIDGES else "")
+    tip = f'<p class="card-tip">{e(o["tip"])}</p>' if o.get("tip") else ""
+    return (f'<div class="start-box primary-box">\n<p class="start-box-label">{e(PRIMARY_HEAD.get(o["id"], "Start here"))}</p>\n'
+            f'<p class="primary-reason">{e(o.get("reason", o["description"]))}</p>\n'
+            f'<p class="start-row">{btn}{more}</p>{tip}\n</div>')
+
+
 def cta_box(offers, page_key, kind, heading=""):
-    """Direct offer buttons. kind: top (Start here box with reasons), mid / end (button row)."""
-    items = cta_offers(offers)
+    """Guide CTA markers. top: rendered by primary_box above the fold instead (returns "").
+    mid / end: one button for the guide's primary offer (no rows of equal-weight buttons)."""
+    if kind == "top": return ""
+    o = primary_offer(offers, page_key)
+    items = [o] if o else []
     if not items: return ""
     a = lambda o, label: (f'<a class="start-btn" href="{e(offer_url(o, page_key, kind))}" '
-                          f'rel="sponsored nofollow noopener" target="_blank">{e(label)} →</a>')
+                          f'rel="sponsored nofollow noopener" target="_blank"{offer_attrs(o)}>{e(label)} →</a>')
     if kind == "top":
         lis = "".join(f'<li>{a(o, o["cta"])}<span>{e(o.get("reason", o["description"]))}</span></li>' for o in items)
         return (f'<div class="start-box">\n<p class="start-box-label">{heading or "⚡ Start here: pick one or two"}</p>\n'
                 f'<ul class="start-list">{lis}</ul>\n</div>')
-    label = (lambda o: o.get("short", o["title"])) if kind == "mid" else (lambda o: o["cta"])
+    label = lambda o: o["cta"]
     btns = " ".join(a(o, label(o)) for o in items)
     default = "Ready to try it?" if kind == "mid" else "Ready to get started?"
     return (f'<div class="start-box start-box-{kind}">\n<p class="start-box-label">{heading or default}</p>\n'
@@ -164,7 +213,7 @@ def banner_card(o, page_key):
     """Banner-only offer: the official creative is the only offer link (no text CTA)."""
     b = o["banner"]
     out = (f'<div class="offer-card offer-card-banner" data-offer-id="{e(o["id"])}">'
-           f'<a class="banner-link" href="{e(offer_url(o, page_key, "banner"))}" rel="sponsored nofollow noopener" target="_blank">'
+           f'<a class="banner-link" href="{e(offer_url(o, page_key, "banner"))}" rel="sponsored nofollow noopener" target="_blank"{offer_attrs(o)}>'
            f'<img class="offer-banner" src="{e(b["image"])}" width="{int(b["width"])}" height="{int(b["height"])}" alt="{e(b["alt"])}" loading="lazy" /></a>'
            f'<div class="card-body"><h3 class="card-title">{e(o["title"])}</h3><div class="card-desc">{e(o["description"])}</div>')
     if o["category"] == "sweepstakes":
@@ -183,7 +232,8 @@ def card(o, page_key, placement):
            f'<div class="card-body"><h3 class="card-title">{e(o["title"])}</h3>')
     if o.get("payout_note"): out += f'<div class="card-payout">{e(o["payout_note"])}</div>'
     out += (f'<div class="card-desc">{e(o["description"])}</div>'
-            f'<a href="{e(offer_url(o, page_key, placement))}" class="card-cta cta-{c}" rel="sponsored nofollow noopener" target="_blank">{e(o["cta"])} →</a>')
+            f'<a href="{e(offer_url(o, page_key, placement))}" class="card-cta cta-{c}" rel="sponsored nofollow noopener" target="_blank"{offer_attrs(o)}>{e(o["cta"])} →</a>')
+    if o.get("tip"): out += f'<p class="card-tip">{e(o["tip"])}</p>'
     if o["category"] == "sweepstakes": out += f'<p class="card-legal">{SWEEPS_NOTE}</p>'
     out += '</div></div>'
     return out
@@ -214,7 +264,13 @@ def grid(items, page_key, placement, category=None, limit=0, banners=False):
     return f'<div class="offer-grid" data-offers{attrs}>{inner}</div>'
 
 
+# Email signups (Daily Drop + Starter Kit) are hidden until the mailing address and welcome
+# sequence are ready (Kane, Dec 3). Set True to bring both boxes back.
+SIGNUPS_ENABLED = False
+
+
 def email_block(source):
+    if not SIGNUPS_ENABLED: return ""
     return f'''
   <section class="email-capture" id="daily-drop">
     <div class="email-capture-inner">
@@ -241,6 +297,7 @@ KIT_PDF = "/downloads/paid-quiz-survey-starter-kit.pdf"  # built by scripts/buil
 def kit_block(placement):
     # Lead magnet signup. Same Apps Script/Sheets mechanism as the Daily Drop form (assets/site.js);
     # the sheet's source column receives "dailyclaimit-starter_kit-<placement>".
+    if not SIGNUPS_ENABLED: return ""
     fid = f"kit-email-{placement}"
     return f'''
   <section class="kit-box" id="starter-kit">
@@ -261,6 +318,52 @@ def kit_block(placement):
       <p class="email-consent">By subscribing you agree to receive emails from DailyClaimIt, which may include sponsored offers. See our <a href="/privacy/">Privacy Policy</a>. Unsubscribe any time.</p>
     </div>
   </section>'''
+
+
+# Kane's s1 sub-ID script (Dec 3): on pages with offer links, every a[data-offer] gets
+# s1=<utm_source>_<utm_content> (e.g. pinterest_s2c_noapp_01; "direct_none" without UTMs).
+# Addition: the build-time placement tag already in s1 (dc_<page>_<placement>_<offer>) is
+# kept in s2 so per-placement data isn't lost. Exposed as window.dcSubId so site.js can
+# re-apply it after re-rendering offer cards from offers.json. Clarity gets a custom event
+# too (no GA4 on the site, so the gtag call is a no-op unless GA4 is added later).
+SUBID_JS = '''  <script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var src = (params.get('utm_source') || 'direct').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 12);
+  var cnt = (params.get('utm_content') || 'none').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30);
+  var subId = (src + '_' + cnt).slice(0, 48);
+
+  window.dcSubId = function() {
+    document.querySelectorAll('a[data-offer]').forEach(function(link) {
+      try {
+        var url = new URL(link.href);
+        var prev = url.searchParams.get('s1');
+        if (prev && prev !== subId && !url.searchParams.has('s2')) url.searchParams.set('s2', prev);
+        url.searchParams.set('s1', subId);
+        link.href = url.toString();
+      } catch (e) {}
+
+      if (link.getAttribute('data-subid-bound')) return;
+      link.setAttribute('data-subid-bound', '1');
+      link.addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'outbound_offer_click', {
+            offer_name: link.getAttribute('data-offer'),
+            traffic_source: src,
+            content_angle: cnt,
+            sub_id: subId
+          });
+        }
+        if (typeof clarity === 'function') {
+          try { clarity('event', 'offer_click_' + link.getAttribute('data-offer')); clarity('set', 'sub_id', subId); } catch (e) {}
+        }
+      });
+    });
+  };
+  window.dcSubId();
+})();
+</script>
+'''
 
 
 def page(path, title, desc, body, current=None, noindex=False, head_extra="", og_type="website", disclose=False, disclose_extra=""):
@@ -318,7 +421,7 @@ def page(path, title, desc, body, current=None, noindex=False, head_extra="", og
     </p>
     <p style="margin-top:8px;">© {date.today().year} DailyClaimIt &nbsp;·&nbsp; DailyClaimIt lists third-party offers and may earn a commission when you complete them. We are not the sponsor of any sweepstakes or offer. See individual offer terms for full details.</p>
   </footer>
-  <script src="/assets/site.js" defer></script>
+{SUBID_JS if ('data-offer=' in body or 'data-offers' in body) else ''}  <script src="/assets/site.js" defer></script>
 </body>
 </html>
 '''
@@ -334,10 +437,10 @@ def home(offers):
     <div class="hero-text">
       <div class="hero-kicker"><span class="kicker-icon">🎁</span>Offers reviewed &amp; updated regularly</div>
       <h1>Your daily<br><span class="accent">rewards</span><br><span class="accent-green">drop.</span></h1>
-      <p class="hero-body">Sweepstakes, paid surveys and quizzes, and free stuff — collected in one place. Every listing links to the partner's own page and terms.</p>
+      <p class="hero-body">Paid surveys, quizzes and rewards apps — collected in one place. Every listing links to the partner's own page and terms.</p>
       <div class="hero-actions">
         <a href="#offers" class="btn-primary">Browse Today's Offers →</a>
-        <a href="#categories" class="btn-ghost">Browse categories ↓</a>
+        <a href="/start/surveys2cash/" class="btn-ghost">New to paid surveys? Start here →</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -348,7 +451,7 @@ def home(offers):
         </div>
       </div>
       <div class="float-badge badge-a"><span class="badge-dot" style="background:var(--green)"></span>Free to join</div>
-      <div class="float-badge badge-b">🎁 Giveaways &amp; freebies</div>
+      <div class="float-badge badge-b">📝 Surveys &amp; rewards apps</div>
       <div class="float-badge badge-c"><span class="badge-dot" style="background:var(--gold)"></span>Offers vetted daily</div>
     </div>
   </section>
@@ -376,7 +479,7 @@ def home(offers):
     <div class="how-inner">
       <div class="section-label">How DailyClaimIt works</div>
       <div class="how-steps">
-        <div class="how-step"><div class="step-num">01</div><div class="step-title">Browse open offers</div><div class="step-body">We list active sweepstakes, survey and quiz rewards, and freebie offers from partner networks.</div></div>
+        <div class="how-step"><div class="step-num">01</div><div class="step-title">Browse open offers</div><div class="step-body">We list active paid survey, quiz and rewards app offers from partner networks.</div></div>
         <div class="how-step"><div class="step-num">02</div><div class="step-title">Read the partner's terms</div><div class="step-body">Each offer opens on the partner's site. Eligibility, requirements and official rules are set by them.</div></div>
         <div class="how-step"><div class="step-num">03</div><div class="step-title">Complete the offer</div><div class="step-body">Follow the offer instructions. Rewards are provided by the offer sponsor, not DailyClaimIt.</div></div>
       </div>
@@ -392,8 +495,8 @@ def home(offers):
     </div>
   </div>
 '''
-    return page("/", "DailyClaimIt — Sweepstakes, Paid Surveys & Free Stuff",
-                "Browse free-to-enter sweepstakes, paid surveys and quizzes, and free stuff offers in one place. Free to use; offers are from affiliate partners.",
+    return page("/", "DailyClaimIt — Paid Surveys, Quizzes & Rewards Apps",
+                "Browse paid surveys, quizzes and rewards app offers in one place. Free to use; offers are from affiliate partners.",
                 body, disclose=True)
 
 
@@ -554,8 +657,13 @@ def guide_page(g, offers):
         oid, pl = m.group(1), m.group(2)
         if oid not in by_id: sys.exit(f"{g['slug']}: offer {oid} is not active")
         if is_banner(by_id[oid]): sys.exit(f"{g['slug']}: offer {oid} is banner-only; no text links")
-        return f'href="{e(offer_url(by_id[oid], g["slug"], pl))}"'
-    body_html = re.sub(r'href="offer:([a-z0-9]+):([a-z]+)"', link, g["body"])
+        return f'href="{e(offer_url(by_id[oid], g["slug"], pl))}"' + offer_attrs(by_id[oid])
+    body_html = g["body"]
+    if "inboxdollars" in by_id and by_id["inboxdollars"].get("tip"):
+        # InboxDollars sign-ups need email confirmation: the tip follows every paragraph that links it.
+        body_html = re.sub(r'(<p>(?:(?!</p>).)*href="offer:inboxdollars:[a-z]+"(?:(?!</p>).)*</p>)',
+                           lambda m: m.group(1) + f'\n<p class="card-tip">{e(by_id["inboxdollars"]["tip"])}</p>', body_html, flags=re.S)
+    body_html = re.sub(r'href="offer:([a-z0-9]+):([a-z]+)"', link, body_html)
     body_html = re.sub(r"<!--cta:(top|mid|end)(?:\|(.*?))?-->", lambda m: cta_box(offers, g["slug"], m.group(1), m.group(2) or ""), body_html)
     body_html = re.sub(r"<!--offers:([a-z-]+)-->", embed, body_html)
     body_html = body_html.replace("<!--starterkit-->", kit_block(g["slug"]))
@@ -575,6 +683,7 @@ def guide_page(g, offers):
     <p class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></p>
     <h1>{e(g["title"])}</h1>
     <p class="updated">By the DailyClaimIt team · Published <time datetime="{gdate}">{gdate_label}</time></p>
+    {primary_box(offers, g["slug"], g)}
     {body_html}
     <aside class="related"><h2>Related guides</h2><ul>{rel_html}<li><a href="/guides/">All guides</a></li></ul></aside>
   </main>
@@ -597,6 +706,60 @@ def guides_index(gs):
     return page("/guides/", "Guides: Sweepstakes, Paid Surveys, Rewards Apps & Free Stuff | DailyClaimIt",
                 "Honest, practical guides to entering sweepstakes, using paid survey and rewards sites, getting free samples, and avoiding scams.",
                 body, current="guides", disclose=True)
+
+
+def bridge_btn(o, page_key, placement, label, cls="bridge-cta"):
+    return (f'<a class="{cls}" href="{e(offer_url(o, page_key, placement))}" rel="sponsored nofollow noopener" '
+            f'target="_blank"{offer_attrs(o)}>{label}</a>')
+
+
+def bridge_page(oid, offers):
+    """Short mobile-first pre-sell pages (/start/<offer>/), linked from social posts with UTMs."""
+    by_id = {o["id"]: o for o in offers}
+    if oid not in by_id: return None
+    key = f"start-{oid}"
+    if oid == "surveys2cash":
+        title = "Surveys2Cash: What to Expect Before You Sign Up (US 18+) | DailyClaimIt"
+        desc = "What the Surveys2Cash signup asks for, who can join, and three quick tips before you start. US residents 18+."
+        h1 = "Surveys2Cash: What to Expect Before You Sign Up (US 18+)"
+        facts = ["<strong>Time to join:</strong> One quick 1-page form in your browser (no app download)",
+                 "<strong>Eligibility:</strong> US residents, 18+ only",
+                 "<strong>Best for:</strong> Getting a partner survey widget and other paid survey links from one signup"]
+        cta = bridge_btn(by_id[oid], key, "top", "Start the 1-Page Surveys2Cash Signup →")
+        steps_h = "Before you start"
+        steps = ["<strong>Enter accurate US details.</strong> The form asks for your name, contact info and birthday, and inconsistent info gets screened out.",
+                 "<strong>Optional tip:</strong> Use a dedicated rewards email address to keep survey invites organized.",
+                 "<strong>Know where the paid surveys are.</strong> After signup, the optional sponsored questionnaire isn't a paid survey. Paid surveys are under the Surveys link in the menu."]
+        extra = ""
+        if "inboxdollars" in by_id:
+            ib = by_id["inboxdollars"]
+            extra = (f'<p class="bridge-alt">Want a second US survey option with a direct cash balance? '
+                     f'{bridge_btn(ib, key, "end", "Try InboxDollars here", cls="bridge-alt-link")} (remember to confirm your welcome email).</p>'
+                     + (f'<p class="card-tip">{e(ib["tip"])}</p>' if ib.get("tip") else ""))
+    else:
+        title = "How to Hit Your First $1 PayPal Cashout on BigCash | DailyClaimIt"
+        desc = "BigCash's lowest cash-out is $1 via PayPal (250 coins). Three steps to reach your first cash-out without wasting time."
+        h1 = "How to Hit Your First $1 PayPal Cashout on BigCash"
+        facts = ["<strong>Lowest cashout:</strong> $1 via PayPal (250 coins), BigCash's lowest listed minimum. Its terms let minimums vary by account, so check your cash-out screen.",
+                 "<strong>Devices:</strong> iPhone app, or bigcashweb.com in any phone or desktop browser. Open to the US, CA, UK, AU, DE and FR.",
+                 "<strong>Best for:</strong> Testing a game-rewards app with a quick low-minimum payout"]
+        cta = bridge_btn(by_id[oid], key, "top", "Try BigCash ($1 PayPal Minimum) →")
+        steps_h = "Your first cash-out in 3 steps"
+        steps = ["<strong>Sign up with the same email you use for PayPal</strong> to avoid payout delays.",
+                 "<strong>Pick ONE simple game or offer milestone and finish it</strong> rather than jumping between 5 apps. BigCash's terms say rewards can be reversed when offers are started and abandoned.",
+                 "<strong>Cash out as soon as you hit 250 coins</strong> ($1 PayPal) to confirm it works."]
+        extra = ""
+    body = f'''
+  <main class="bridge">
+    <h1>{h1}</h1>
+    <ul class="bridge-facts">{"".join(f"<li>{x}</li>" for x in facts)}</ul>
+    <p class="bridge-cta-wrap">{cta}</p>
+    <h2>{steps_h}</h2>
+    <ol class="bridge-steps">{"".join(f"<li>{x}</li>" for x in steps)}</ol>
+    {extra}
+  </main>
+'''
+    return page(f"/start/{oid}/", title, desc, body, disclose=True)
 
 
 ABOUT = '''
@@ -657,6 +820,10 @@ def main():
     guides = load_guides()
     for g in guides: write(f"guides/{g['slug']}/index.html", guide_page(g, offers))
     write("guides/index.html", guides_index(guides))
+    bridges = []
+    for oid, path in BRIDGES.items():
+        html_ = bridge_page(oid, offers)
+        if html_: write(path.strip("/") + "/index.html", html_); bridges.append(path)
     write("about/index.html", legal("/about/", "About DailyClaimIt: Who We Are and How We Vet Offers",
           "DailyClaimIt is a small independent team curating legitimate free offers daily. Learn how we vet offers and how we make money.",
           "About DailyClaimIt", ABOUT, dated=False))
@@ -667,7 +834,7 @@ def main():
           "The page you were looking for could not be found.",
           '\n  <main class="prose"><h1>Page not found</h1><p>That page doesn\'t exist or has moved.</p>'
           '<p><a class="btn-primary" href="/">Back to today\'s offers →</a></p></main>\n', noindex=True))
-    paths = ["/"] + [f"/{s}/" for s in CATS] + ["/guides/"] + [f"/guides/{g['slug']}/" for g in guides] + ["/about/", "/contact/", "/disclosure/", "/privacy/", "/terms/"]
+    paths = ["/"] + [f"/{s}/" for s in CATS] + bridges + ["/guides/"] + [f"/guides/{g['slug']}/" for g in guides] + ["/about/", "/contact/", "/disclosure/", "/privacy/", "/terms/"]
     today = date.today().isoformat()
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>\n" for p in paths) + "</urlset>\n")
