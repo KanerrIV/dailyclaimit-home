@@ -174,6 +174,14 @@ Every offer link the build renders has its `s1` (MaxBounty) or `subId1` (Impact)
 | `dc_surveys_cat_inboxdollars` | surveys-quizzes | cat | inboxdollars |
 | `dc_surveys_cat_surveys2cash` | surveys-quizzes | cat | surveys2cash |
 | `dc_surveys_cat_swagbucks` | surveys-quizzes | cat | swagbucks |
+| `dc_surveydata_top_surveys2cash` | what-survey-sites-do-with-your-data | top | surveys2cash |
+| `dc_surveydata_mid_surveys2cash` | what-survey-sites-do-with-your-data | mid | surveys2cash |
+| `dc_surveydata_end_bigcash` | what-survey-sites-do-with-your-data | end | bigcash |
+| `dc_surveydata_end_surveys2cash` | what-survey-sites-do-with-your-data | end | surveys2cash |
+| `dc_surveydata_card_bigcash` | what-survey-sites-do-with-your-data | card | bigcash |
+| `dc_surveydata_card_inboxdollars` | what-survey-sites-do-with-your-data | card | inboxdollars |
+| `dc_surveydata_card_surveys2cash` | what-survey-sites-do-with-your-data | card | surveys2cash |
+| `dc_surveydata_card_swagbucks` | what-survey-sites-do-with-your-data | card | swagbucks |
 | `dc_screenout_top_surveys2cash` | why-you-get-screened-out-of-surveys | top | surveys2cash |
 | `dc_screenout_end_surveys2cash` | why-you-get-screened-out-of-surveys | end | surveys2cash |
 | `dc_screenout_card_bigcash` | why-you-get-screened-out-of-surveys | card | bigcash |

@@ -86,7 +86,7 @@ PAGE_SHORT = {
     "what-happens-if-you-win-sweepstakes": "winclaim", "why-you-get-screened-out-of-surveys": "screenout",
     "are-game-apps-that-pay-legit": "gameapps", "make-money-answering-questions-online": "answerq",
     "gift-card-rewards-redeem-safely": "giftcards",
-    "receipt-scanning-apps-explained": "receipts",
+    "receipt-scanning-apps-explained": "receipts", "what-survey-sites-do-with-your-data": "surveydata",
     "starter-kit-pdf": "pdf",
     "start-surveys2cash": "starts2c", "start-bigcash": "startbc",
 }
@@ -144,7 +144,7 @@ GUIDE_PRIMARY = {
     "how-to-make-money-with-paid-quizzes": "surveys2cash", "legit-paid-survey-sites": "surveys2cash",
     "make-money-answering-questions-online": "surveys2cash", "receipt-scanning-apps-explained": "inboxdollars",
     "rewards-apps-extra-money": "bigcash", "rewards-sites-compared": "surveys2cash",
-    "why-you-get-screened-out-of-surveys": "surveys2cash",
+    "why-you-get-screened-out-of-surveys": "surveys2cash", "what-survey-sites-do-with-your-data": "surveys2cash",
 }
 PRIMARY_HEAD = {"surveys2cash": "Want a paid survey site you can join in one quick form?",
                 "bigcash": "Want to test a rewards app with a low first cash-out?",
